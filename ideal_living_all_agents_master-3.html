@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ideal Living — Agentic Commerce Master Framework</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f4f0;
+    --bg-tertiary: #eeecea;
+    --text-primary: #1a1a18;
+    --text-secondary: #5a5a56;
+    --text-tertiary: #9a9994;
+    --border-light: rgba(0,0,0,0.08);
+    --border-mid: rgba(0,0,0,0.14);
+    --border-strong: rgba(0,0,0,0.22);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --font-sans: 'DM Sans', sans-serif;
+    --font-display: 'Syne', sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-primary: #181816;
+      --bg-secondary: #222220;
+      --bg-tertiary: #2c2c2a;
+      --text-primary: #e8e6e0;
+      --text-secondary: #a0a09a;
+      --text-tertiary: #686862;
+      --border-light: rgba(255,255,255,0.06);
+      --border-mid: rgba(255,255,255,0.10);
+      --border-strong: rgba(255,255,255,0.16);
+    }
+    .b-blue   { background:#042C53 !important; color:#B5D4F4 !important; }
+    .b-teal   { background:#04342C !important; color:#9FE1CB !important; }
+    .b-purple { background:#26215C !important; color:#CECBF6 !important; }
+    .b-amber  { background:#412402 !important; color:#FAC775 !important; }
+    .b-coral  { background:#4A1B0C !important; color:#F5C4B3 !important; }
+    .b-green  { background:#173404 !important; color:#C0DD97 !important; }
+    .b-pink   { background:#4B1528 !important; color:#F4C0D1 !important; }
+    .b-gray   { background:#2C2C2A !important; color:#B4B2A9 !important; }
+    .pill.b-blue   { background:#042C53 !important; color:#B5D4F4 !important; }
+    .pill.b-teal   { background:#04342C !important; color:#9FE1CB !important; }
+    .pill.b-purple { background:#26215C !important; color:#CECBF6 !important; }
+    .pill.b-amber  { background:#412402 !important; color:#FAC775 !important; }
+    .pill.b-coral  { background:#4A1B0C !important; color:#F5C4B3 !important; }
+    .pill.b-green  { background:#173404 !important; color:#C0DD97 !important; }
+    .pill.b-gray   { background:#2C2C2A !important; color:#B4B2A9 !important; }
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Layout */
+  .page { max-width: 1200px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+
+  /* Header */
+  .header { margin-bottom: 2rem; }
+  .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .brand-tag { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 6px; }
+  .header h1 { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+  .header-sub { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+  /* Stats */
+  .stat-row { display: flex; gap: 10px; margin-bottom: 1.8rem; flex-wrap: wrap; }
+  .stat { background: var(--bg-primary); border: 0.5px solid var(--border-mid); border-radius: var(--radius-lg); padding: .7rem 1.1rem; flex: 1; min-width: 110px; }
+  .stat-num { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--text-primary); }
+  .stat-lbl { font-size: 11px; color: var(--text-tertiary); margin-top: 1px; }
+
+  /* Flow bar */
+  .flow { display: flex; align-items: stretch; gap: 0; margin-bottom: 1.8rem; overflow-x: auto; padding-bottom: 4px; }
+  .flow-step { background: var(--bg-primary); border: 0.5px solid var(--border-mid); border-radius: var(--radius-md); padding: .4rem .8rem; font-size: 11px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; flex-shrink: 0; letter-spacing: .02em; }
+  .flow-arrow { display: flex; align-items: center; padding: 0 5px; color: var(--text-tertiary); font-size: 13px; flex-shrink: 0; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.2rem; }
+  .tab { font-size: 12px; font-weight: 500; padding: 5px 14px; border-radius: 20px; border: 0.5px solid var(--border-mid); background: var(--bg-primary); color: var(--text-secondary); cursor: pointer; transition: all .15s; font-family: var(--font-sans); }
+  .tab:hover { border-color: var(--border-strong); color: var(--text-primary); }
+  .tab.active { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); }
+
+  /* Sections */
+  .section { display: none; }
+  .section.visible { display: block; }
+  .section-label { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-tertiary); margin: 1.4rem 0 .6rem; display: flex; align-items: center; gap: 10px; }
+  .section-label::after { content: ''; flex: 1; height: 0.5px; background: var(--border-light); }
+
+  /* Grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+
+  /* Card */
+  .card { background: var(--bg-primary); border: 0.5px solid var(--border-light); border-radius: var(--radius-lg); padding: .9rem 1rem; cursor: pointer; transition: border-color .15s, background .15s, transform .1s; position: relative; }
+  .card:hover { border-color: var(--border-strong); background: var(--bg-secondary); transform: translateY(-1px); }
+  .card-head { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+  .badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; white-space: nowrap; letter-spacing: .02em; }
+  .card-num { position: absolute; top: 9px; right: 10px; font-size: 10px; color: var(--text-tertiary); font-weight: 600; font-family: var(--font-display); }
+  .card-title { font-size: 12px; font-weight: 600; color: var(--text-primary); line-height: 1.35; }
+  .card-desc { font-size: 11px; color: var(--text-secondary); line-height: 1.6; margin-top: 4px; }
+  .card-example { margin-top: 7px; font-size: 10px; color: var(--text-tertiary); border-left: 2px solid var(--border-light); padding-left: 7px; line-height: 1.5; font-style: italic; }
+
+  /* Badge colours */
+  .b-blue   { background:#E6F1FB; color:#185FA5; }
+  .b-teal   { background:#E1F5EE; color:#0F6E56; }
+  .b-purple { background:#EEEDFE; color:#3C3489; }
+  .b-amber  { background:#FAEEDA; color:#854F0B; }
+  .b-coral  { background:#FAECE7; color:#993C1D; }
+  .b-green  { background:#EAF3DE; color:#3B6D11; }
+  .b-pink   { background:#FBEAF0; color:#993556; }
+  .b-gray   { background:#F1EFE8; color:#5F5E5A; }
+
+  /* Table */
+  .tbl-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 0.5px solid var(--border-mid); }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 12px; background: var(--bg-primary); }
+  .tbl th { text-align: left; padding: 8px 12px; border-bottom: 0.5px solid var(--border-mid); color: var(--text-tertiary); font-weight: 600; font-size: 10px; letter-spacing:.06em; text-transform: uppercase; background: var(--bg-secondary); }
+  .tbl td { padding: 8px 12px; border-bottom: 0.5px solid var(--border-light); color: var(--text-primary); vertical-align: top; line-height: 1.4; }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl tr:hover td { background: var(--bg-secondary); cursor: pointer; }
+  .pill { display: inline-block; font-size: 9px; font-weight: 600; padding: 2px 7px; border-radius: 20px; letter-spacing: .02em; }
+
+  /* Footer */
+  .footer { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 0.5px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; gap: 8px; }
+  .footer-note { font-size: 11px; color: var(--text-tertiary); }
+
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@600;700&display=swap');
+
+  /* Priority agents tab styles */
+  .p0-badge { display:inline-flex; align-items:center; gap:6px; font-size:10px; font-weight:600; padding:3px 10px; border-radius:20px; background:#FAEEDA; color:#854F0B; margin-bottom:1.2rem; letter-spacing:.05em; }
+  @media (prefers-color-scheme:dark){ .p0-badge { background:#412402; color:#FAC775; } }
+
+  .p-agent-card { background:var(--bg-primary); border:0.5px solid var(--border-mid); border-radius:var(--radius-lg); margin-bottom:2rem; overflow:hidden; }
+  .p-agent-header { padding:1.2rem 1.4rem 1rem; border-bottom:0.5px solid var(--border-light); }
+  .p-agent-id { font-size:10px; font-weight:600; color:var(--text-tertiary); letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px; }
+  .p-agent-name { font-size:18px; font-weight:700; font-family:var(--font-display); color:var(--text-primary); margin-bottom:6px; line-height:1.2; }
+  .p-agent-tagline { font-size:13px; color:var(--text-secondary); line-height:1.6; }
+
+  .p-agent-body { padding:1.4rem; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:1.2rem; }
+  .p-section-head { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.07em; color:var(--text-tertiary); margin-bottom:8px; margin-top:1rem; }
+  .p-section-head:first-child { margin-top:0; }
+  .p-detail-block { border-left:3px solid var(--border-mid); padding-left:10px; margin-bottom:.8rem; }
+  .p-detail-block.purple { border-color:#534AB7; }
+  .p-detail-block.blue   { border-color:#185FA5; }
+
+  .p-row { display:flex; gap:8px; align-items:flex-start; margin-bottom:5px; }
+  .p-dot { width:5px; height:5px; border-radius:50%; flex-shrink:0; margin-top:5px; }
+  .pd-purple { background:#534AB7; }
+  .pd-blue   { background:#185FA5; }
+  .pd-teal   { background:#0F6E56; }
+  .pd-red    { background:#A32D2D; }
+  .pd-amber  { background:#854F0B; }
+  .pd-green  { background:#3B6D11; }
+  .p-row-text { font-size:12px; color:var(--text-secondary); line-height:1.6; }
+  .p-row-text strong { font-weight:600; color:var(--text-primary); }
+
+  .p-chip-row { display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; }
+  .p-chip { font-size:10px; font-weight:600; padding:2px 8px; border-radius:20px; }
+  .pc-purple { background:#EEEDFE; color:#3C3489; }
+  .pc-blue   { background:#E6F1FB; color:#185FA5; }
+  .pc-teal   { background:#E1F5EE; color:#0F6E56; }
+  .pc-red    { background:#FCEBEB; color:#A32D2D; }
+  .pc-amber  { background:#FAEEDA; color:#854F0B; }
+  .pc-green  { background:#EAF3DE; color:#3B6D11; }
+  .pc-gray   { background:#F1EFE8; color:#5F5E5A; }
+  @media (prefers-color-scheme:dark){
+    .pc-purple { background:#26215C; color:#CECBF6; }
+    .pc-blue   { background:#042C53; color:#B5D4F4; }
+    .pc-teal   { background:#04342C; color:#9FE1CB; }
+    .pc-red    { background:#501313; color:#F7C1C1; }
+    .pc-amber  { background:#412402; color:#FAC775; }
+    .pc-green  { background:#173404; color:#C0DD97; }
+    .pc-gray   { background:#2C2C2A; color:#B4B2A9; }
+  }
+
+  .p-footer-strip { padding:.8rem 1.4rem; background:var(--bg-secondary); display:flex; gap:20px; flex-wrap:wrap; border-top:0.5px solid var(--border-light); }
+  .p-kpi { font-size:11px; color:var(--text-tertiary); }
+  .p-kpi strong { color:var(--text-primary); font-weight:600; }
+
+  .arch-wrap { background:var(--bg-secondary); border-radius:var(--radius-lg); padding:1.2rem; margin-bottom:1.5rem; overflow-x:auto; }
+  .arch-label { font-size:11px; font-weight:600; color:var(--text-tertiary); letter-spacing:.06em; text-transform:uppercase; margin-bottom:.8rem; }
+
+  /* SVG diagram tokens inside arch-wrap */
+  .arch-wrap svg text { font-family:var(--font-sans); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="brand-tag">Agentic Commerce Framework</div>
+        <h1>Ideal Living</h1>
+        <div class="header-sub">AirDoctor · AquaTru · AromaTru &nbsp;·&nbsp; DTC + B2B</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-num">35+</div><div class="stat-lbl">Total agents</div></div>
+    <div class="stat"><div class="stat-num">6</div><div class="stat-lbl">Strategic pillars</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-lbl">Brands covered</div></div>
+    <div class="stat"><div class="stat-num">2</div><div class="stat-lbl">Channels: DTC · B2B</div></div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step">Demand signal</div><div class="flow-arrow">→</div>
+    <div class="flow-step">Lead generation</div><div class="flow-arrow">→</div>
+    <div class="flow-step">Market demand</div><div class="flow-arrow">→</div>
+    <div class="flow-step">Conversion</div><div class="flow-arrow">→</div>
+    <div class="flow-step">Retention</div><div class="flow-arrow">→</div>
+    <div class="flow-step">Supply chain</div><div class="flow-arrow">→</div>
+    <div class="flow-step">Core commerce</div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="show('all', this)">All agents</div>
+    <div class="tab" onclick="show('leadgen', this)">Lead generation</div>
+    <div class="tab" onclick="show('demand', this)">Market demand</div>
+    <div class="tab" onclick="show('conversion', this)">Conversion</div>
+    <div class="tab" onclick="show('retention', this)">Retention</div>
+    <div class="tab" onclick="show('supplychain', this)">Supply chain</div>
+    <div class="tab" onclick="show('existing', this)">Core commerce</div>
+    <div class="tab" style="border-color:#854F0B;color:#854F0B;font-weight:700;" onclick="show('priority', this)">P0 Priority agents</div>
+  </div>
+
+  <!-- ALL -->
+  <div class="section visible" id="sec-all">
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Agent name</th><th>Pillar</th><th>Channel</th></tr></thead>
+        <tbody id="all-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LEAD GEN -->
+  <div class="section" id="sec-leadgen">
+    <div class="section-label">Quiz & inbound</div>
+    <div class="grid">
+      <div class="card"><span class="card-num">01</span><div class="card-head"><span class="badge b-blue">Quiz funnel</span></div><div class="card-title">Water & air quality quiz agent</div><div class="card-desc">Interactive quiz captures email behind a personalized "clean home risk score" mapped to product recommendations by zip code.</div><div class="card-example">"Your zip code PFAS risk scores 62/100. Here's what AquaTru removes."</div></div>
+      <div class="card"><span class="card-num">02</span><div class="card-head"><span class="badge b-coral">Signal-triggered</span></div><div class="card-title">Real-time environmental alert agent</div><div class="card-desc">Monitors EPA AQI, PFAS advisories, and wildfire perimeters to auto-launch geo-targeted campaigns for affected zip codes.</div><div class="card-example">"AQI hit 175 in Phoenix — activating AirDoctor 4000 campaign for AZ zip codes."</div></div>
+      <div class="card"><span class="card-num">03</span><div class="card-head"><span class="badge b-blue">Events</span></div><div class="card-title">Event lead qualification agent</div><div class="card-desc">At biohacking, fitness, and AIA conferences, segments attendees and routes hot leads to sales reps in real time.</div><div class="card-example">"Facilities manager needs 12+ units for a school district. Routing to enterprise sales."</div></div>
+      <div class="card"><span class="card-num">04</span><div class="card-head"><span class="badge b-green">Referral</span></div><div class="card-title">Referral & advocate activation agent</div><div class="card-desc">Identifies high-NPS customers and prompts shareable referral links — auto-rewarding advocates with filter credits on conversion.</div><div class="card-example">"You've referred 3 friends. Your next filter is on us."</div></div>
+      <div class="card"><span class="card-num">05</span><div class="card-head"><span class="badge b-pink">Creator</span></div><div class="card-title">Creator & influencer seeding agent</div><div class="card-desc">Scans social for wellness creators, manages gifting logistics, tracks content, and calculates earned media ROI per creator.</div><div class="card-example">"@wellnessbyKira has 92K followers and high PFAS content overlap. Initiating outreach."</div></div>
+      <div class="card"><span class="card-num">06</span><div class="card-head"><span class="badge b-purple">B2B outbound</span></div><div class="card-title">B2B prospecting & outreach agent</div><div class="card-desc">Identifies gyms, schools, and hotels using firmographic signals and drafts personalized outreach with local air/water quality data.</div><div class="card-example">"Emailing 48 fitness studios in LA County with local AQI data and AirDoctor ROI."</div></div>
+    </div>
+  </div>
+
+  <!-- DEMAND -->
+  <div class="section" id="sec-demand">
+    <div class="section-label">Owned media & paid</div>
+    <div class="grid">
+      <div class="card"><span class="card-num">07</span><div class="card-head"><span class="badge b-teal">Content SEO</span></div><div class="card-title">Science-content & SEO demand agent</div><div class="card-desc">Monitors trending searches around PFAS, microplastics, and VOCs to auto-generate science-backed editorial content seeded to blog and social.</div><div class="card-example">"'PFAS in tap water' searches up 340% in TX. Publishing AquaTru explainer now."</div></div>
+      <div class="card"><span class="card-num">08</span><div class="card-head"><span class="badge b-teal">Paid media</span></div><div class="card-title">Dynamic paid media optimization agent</div><div class="card-desc">Connects ad performance with real-time environmental signals to shift budget toward highest-intent moments and auto-launch creative variants.</div><div class="card-example">"Pollen index spiked in Southeast. Shifting 30% of budget to AirDoctor allergy campaign."</div></div>
+      <div class="card"><span class="card-num">09</span><div class="card-head"><span class="badge b-amber">Retail</span></div><div class="card-title">Retail & marketplace demand sensing agent</div><div class="card-desc">Tracks review velocity, competitor pricing, and search rank on Amazon, Walmart, and Costco — surfacing insights and triggering promotions.</div><div class="card-example">"Competitor dropped price 18% on Amazon. Recommend activating bundle promotion within 24h."</div></div>
+      <div class="card"><span class="card-num">10</span><div class="card-head"><span class="badge b-teal">Social listening</span></div><div class="card-title">Community & forum signal agent</div><div class="card-desc">Monitors Reddit, Nextdoor, and X for clean-living conversations, brand mentions, and unmet needs to feed product roadmap.</div><div class="card-example">"Reddit thread on 'best water purifier for renters' going viral — AquaTru Carafe is the answer."</div></div>
+    </div>
+  </div>
+
+  <!-- CONVERSION -->
+  <div class="section" id="sec-conversion">
+    <div class="section-label">Onsite & close</div>
+    <div class="grid">
+      <div class="card"><span class="card-num">11</span><div class="card-head"><span class="badge b-amber">Cart recovery</span></div><div class="card-title">Intelligent cart abandonment agent</div><div class="card-desc">Detects abandonment reasons and deploys the right recovery lever — local water quality report, discount, or financing — timed for re-engagement.</div><div class="card-example">"You left AquaTru behind. Your zip code PFAS levels are above EPA limits. Still interested?"</div></div>
+      <div class="card"><span class="card-num">12</span><div class="card-head"><span class="badge b-amber">Onsite chat</span></div><div class="card-title">Site chat-to-commerce agent</div><div class="card-desc">Handles product comparisons, compatibility questions, and objection handling in real time — pushing toward a one-click cart add without leaving the conversation.</div><div class="card-example">"AquaTru Countertop fits any surface with no installation. Add to cart? I'll apply your discount."</div></div>
+      <div class="card"><span class="card-num">13</span><div class="card-head"><span class="badge b-green">Affordability</span></div><div class="card-title">Financing & TCO calculator agent</div><div class="card-desc">Shows bottled water spend vs AquaTru over 3 years and calculates personalized ROI — presenting BNPL or subscription options to reduce price barriers.</div><div class="card-example">"You spend ~$1,400/yr on bottled water. AquaTru pays for itself in 8 months."</div></div>
+      <div class="card"><span class="card-num">14</span><div class="card-head"><span class="badge b-amber">Social proof</span></div><div class="card-title">Dynamic social proof agent</div><div class="card-desc">Detects which product a visitor views and surfaces the most relevant verified review or award contextually — Good Housekeeping, Esquire, Innovator of the Year.</div><div class="card-example">"Looking for allergy relief? Here's what 2,400 AirDoctor owners with pets are saying."</div></div>
+      <div class="card"><span class="card-num">15</span><div class="card-head"><span class="badge b-teal">Discovery</span></div><div class="card-title">Personalized wellness advisor</div><div class="card-desc">Asks about household size, allergy sensitivities, water quality, and lifestyle goals to recommend the right product bundle — and upsells accessories.</div><div class="card-example">"Based on your zip code's PFAS levels, the AquaTru Carafe Smart is your best fit."</div></div>
+      <div class="card"><span class="card-num">16</span><div class="card-head"><span class="badge b-purple">B2B close</span></div><div class="card-title">B2B proposal & ROI close agent</div><div class="card-desc">Gathers building specs and compliance needs from enterprise leads — auto-generating a branded proposal with NSF certifications and a health/productivity ROI model.</div><div class="card-example">"Proposal for 3-campus deployment ready: 28 units, NSF-certified, payback in 14 months."</div></div>
+    </div>
+  </div>
+
+  <!-- RETENTION -->
+  <div class="section" id="sec-retention">
+    <div class="section-label">Lifecycle & loyalty</div>
+    <div class="grid">
+      <div class="card"><span class="card-num">17</span><div class="card-head"><span class="badge b-teal">Replenishment</span></div><div class="card-title">Proactive filter subscription agent</div><div class="card-desc">Monitors usage hours, local air quality, and water hardness to auto-order replacement filters before they expire — without customer effort.</div><div class="card-example">"Your AirDoctor filter has run 1,800 hours. Order placed for delivery in 3 days."</div></div>
+      <div class="card"><span class="card-num">18</span><div class="card-head"><span class="badge b-coral">Churn prevention</span></div><div class="card-title">Predictive churn prevention agent</div><div class="card-desc">Monitors skipped orders and declining engagement to identify at-risk customers early — deploying a proactive save offer before cancellation intent forms.</div><div class="card-example">"You haven't replaced your filter in 6 months. Here's a free filter on us."</div></div>
+      <div class="card"><span class="card-num">19</span><div class="card-head"><span class="badge b-teal">Onboarding</span></div><div class="card-title">Post-purchase onboarding agent</div><div class="card-desc">Guides new customers through setup and first-use tips via a step-by-step conversational flow — reducing returns and support tickets in the first 30 days.</div><div class="card-example">"Day 1: Set up your AquaTru in 3 minutes. Day 7: Here's what your filter removed so far."</div></div>
+      <div class="card"><span class="card-num">20</span><div class="card-head"><span class="badge b-green">Impact</span></div><div class="card-title">Personal wellness impact report agent</div><div class="card-desc">Monthly clean-living reports translate filter data into emotional outcomes — reinforcing subscription value and creating shareable social moments.</div><div class="card-example">"This month your AquaTru removed 94mg of lead and microplastics from 120 liters."</div></div>
+      <div class="card"><span class="card-num">21</span><div class="card-head"><span class="badge b-green">Loyalty</span></div><div class="card-title">Milestone & loyalty rewards agent</div><div class="card-desc">Tracks clean-living milestones and rewards them with exclusive offers, early product access, or donation-matching to Ideal Living's community giving initiatives.</div><div class="card-example">"You've purified 1,000 liters. Unlocked: early access to AquaTru Shower."</div></div>
+      <div class="card"><span class="card-num">22</span><div class="card-head"><span class="badge b-amber">Cross-sell</span></div><div class="card-title">Cross-brand ecosystem agent</div><div class="card-desc">Identifies AirDoctor owners without AquaTru (and vice versa) and orchestrates "clean home bundle" campaigns timed to filter changes or seasonal events.</div><div class="card-example">"You've breathed clean for 2 years. Time to drink clean too — 20% off AquaTru."</div></div>
+      <div class="card"><span class="card-num">23</span><div class="card-head"><span class="badge b-coral">Win-back</span></div><div class="card-title">Lapsed customer win-back agent</div><div class="card-desc">Re-engages cancelled or silent customers with updated science, new launches, or relevant local environmental events — personalized to their original purchase reason.</div><div class="card-example">"PFAS levels in your area were just flagged. A lot has changed since you left."</div></div>
+      <div class="card"><span class="card-num">24</span><div class="card-head"><span class="badge b-purple">B2B retention</span></div><div class="card-title">B2B account health & renewal agent</div><div class="card-desc">Tracks device uptime and filter compliance across commercial accounts — generating quarterly health reports and flagging renewal risk 90 days ahead.</div><div class="card-example">"Q2 health report: 3 of your 14 units overdue for filter replacement. Renewal in 87 days."</div></div>
+    </div>
+  </div>
+
+  <!-- SUPPLY CHAIN -->
+  <div class="section" id="sec-supplychain">
+    <div class="section-label">Demand & forecasting</div>
+    <div class="grid">
+      <div class="card"><span class="card-num">25</span><div class="card-head"><span class="badge b-teal">Demand sensing</span></div><div class="card-title">Environmental demand forecasting agent</div><div class="card-desc">Combines EPA AQI trends, wildfire calendars, PFAS cycles, and sales history to predict demand spikes by SKU and region weeks in advance.</div><div class="card-example">"Wildfire season in 6 weeks. Recommending +2,400 AirDoctor 4000 units to West Coast DC."</div></div>
+      <div class="card"><span class="card-num">26</span><div class="card-head"><span class="badge b-teal">Sell-through</span></div><div class="card-title">Retail sell-through monitoring agent</div><div class="card-desc">Tracks sell-through velocity at Walmart, Costco, Target, and Amazon — flagging slow movers and overperforming SKUs before stockout or markdown.</div><div class="card-example">"AquaTru Carafe at Costco SE is 94% sold through — 8 days to stockout at current pace."</div></div>
+    </div>
+    <div class="section-label">Inventory management</div>
+    <div class="grid">
+      <div class="card"><span class="card-num">27</span><div class="card-head"><span class="badge b-blue">Stock optimization</span></div><div class="card-title">Dynamic safety stock agent</div><div class="card-desc">Continuously recalculates safety stock per SKU based on demand volatility, lead time variability, and seasonal risk windows.</div><div class="card-example">"Lead time from filter supplier up 6 days. Raising HEPA-13 safety stock from 800 to 1,400 units."</div></div>
+      <div class="card"><span class="card-num">28</span><div class="card-head"><span class="badge b-blue">Positioning</span></div><div class="card-title">Multi-warehouse positioning agent</div><div class="card-desc">Optimizes inventory allocation across fulfillment centers based on regional demand forecasts, shipping cost models, and event calendars.</div><div class="card-example">"Shifting 600 AirDoctor units from NJ DC to TX DC ahead of Gulf Coast smoke season."</div></div>
+      <div class="card"><span class="card-num">29</span><div class="card-head"><span class="badge b-green">Consumables</span></div><div class="card-title">Filter consumable lifecycle agent</div><div class="card-desc">Maps the installed base by model and purchase cohort to predict filter replacement demand at population level — turning replenishment into a plannable operation.</div><div class="card-example">"12,000 AirDoctor 3500 units from Jan 2024 are due for HEPA replacement in 60 days."</div></div>
+    </div>
+    <div class="section-label">Supplier & procurement</div>
+    <div class="grid">
+      <div class="card"><span class="card-num">30</span><div class="card-head"><span class="badge b-coral">Supplier risk</span></div><div class="card-title">Supplier risk monitoring agent</div><div class="card-desc">Scans news, logistics indices, and port congestion for disruption risk across component suppliers — flagging threats before they hit lead times.</div><div class="card-example">"Port congestion in Shenzhen up 22%. HEPA supplier at risk — activating secondary source."</div></div>
+      <div class="card"><span class="card-num">31</span><div class="card-head"><span class="badge b-coral">Procurement</span></div><div class="card-title">Automated PO generation agent</div><div class="card-desc">Drafts and routes purchase orders when inventory hits dynamic reorder thresholds — with quantity recommendations based on MOQs, pricing tiers, and cash flow.</div><div class="card-example">"RO membrane stock at 18-day cover. Draft PO for 4,500 units at tier-2 pricing ready for approval."</div></div>
+    </div>
+    <div class="section-label">Logistics, returns & compliance</div>
+    <div class="grid">
+      <div class="card"><span class="card-num">32</span><div class="card-head"><span class="badge b-purple">Logistics</span></div><div class="card-title">Carrier selection & rate shopping agent</div><div class="card-desc">Selects the optimal carrier and service level per order based on delivery promise, dimensions, and real-time capacity — re-routing during disruptions.</div><div class="card-example">"FedEx Ground delayed in SE due to weather. Re-routing 340 orders to UPS."</div></div>
+      <div class="card"><span class="card-num">33</span><div class="card-head"><span class="badge b-purple">B2B fulfillment</span></div><div class="card-title">B2B commercial fulfillment agent</div><div class="card-desc">Orchestrates multi-site deliveries and phased installation schedules for large commercial orders — keeping facilities managers updated with proactive milestones.</div><div class="card-example">"Dallas ISD deployment: Campus 1 delivered. Campus 2 Friday. Campus 3 in queue."</div></div>
+      <div class="card"><span class="card-num">34</span><div class="card-head"><span class="badge b-amber">Returns</span></div><div class="card-title">Returns triage & recommerce agent</div><div class="card-desc">Classifies inbound returns by condition — resellable, refurbishable, or scrap — and routes to the right disposition path to maximize recovery value.</div><div class="card-example">"128 returns this week: 74 resellable, 38 refurbishable, 16 for recycling."</div></div>
+      <div class="card"><span class="card-num">35</span><div class="card-head"><span class="badge b-amber">Quality</span></div><div class="card-title">Quality signal & defect detection agent</div><div class="card-desc">Monitors return codes, support tickets, and reviews for emerging quality signals — correlating defects with manufacturing batches before they scale into recalls.</div><div class="card-example">"12 AquaTru returns cite 'membrane leak' — all from batch #24-09. Flagging QA now."</div></div>
+      <div class="card"><span class="card-num">S1</span><div class="card-head"><span class="badge b-green">Sustainability</span></div><div class="card-title">Carbon & sustainability reporting agent</div><div class="card-desc">Tracks Scope 3 emissions across inbound freight, last-mile, and packaging — providing real-time dashboards aligned with Ideal Living's mission-driven brand.</div><div class="card-example">"Q2 last-mile emissions down 11% vs Q1 through carrier consolidation."</div></div>
+      <div class="card"><span class="card-num">S2</span><div class="card-head"><span class="badge b-gray">Compliance</span></div><div class="card-title">Regulatory & certification compliance agent</div><div class="card-desc">Tracks renewal schedules for NSF 42, 53, 372, and UL certifications — monitoring regulatory changes and alerting teams ahead of compliance deadlines.</div><div class="card-example">"NSF 53 renewal for AquaTru Countertop due in 90 days. Testing window must open in 3 weeks."</div></div>
+    </div>
+  </div>
+
+  <!-- CORE COMMERCE -->
+  <div class="section" id="sec-existing">
+    <div class="section-label">Commerce & B2B</div>
+    <div class="grid">
+      <div class="card"><span class="card-num">E1</span><div class="card-head"><span class="badge b-coral">Event-triggered</span></div><div class="card-title">Event-triggered urgency agent</div><div class="card-desc">Monitors wildfire smoke maps and EPA alerts to surface targeted offers to at-risk customers with expedited checkout — proven in Ideal Living's LA wildfire response.</div><div class="card-example">"Wildfire AQI in your area just hit 185. Lock in AirDoctor 4000 with priority shipping."</div></div>
+      <div class="card"><span class="card-num">E2</span><div class="card-head"><span class="badge b-purple">Fleet ops</span></div><div class="card-title">Commercial fleet management agent</div><div class="card-desc">Tracks device health across multi-unit commercial deployments, auto-schedules maintenance, and consolidates filter orders into a single purchase order.</div><div class="card-example">"Your Austin campus has 14 units due for service. Consolidated PO ready for approval."</div></div>
+      <div class="card"><span class="card-num">E3</span><div class="card-head"><span class="badge b-purple">Specification</span></div><div class="card-title">Architect & specifier concierge</div><div class="card-desc">Architects describe a project and the agent generates a spec sheet, selects the right commercial models, and routes to an enterprise sales rep.</div><div class="card-example">"For a 10,000 sq ft fitness studio, here's a recommended AirDoctor commercial configuration."</div></div>
+      <div class="card"><span class="card-num">E4</span><div class="card-head"><span class="badge b-purple">Procurement</span></div><div class="card-title">Enterprise RFP & procurement agent</div><div class="card-desc">Handles inbound RFPs end-to-end: parsing requirements, matching SKUs, generating proposals, and routing to approval — cutting sales cycle time dramatically.</div><div class="card-example">"RFP from Dallas ISD. Proposal drafted and ready for sales review in 4 minutes."</div></div>
+      <div class="card"><span class="card-num">E5</span><div class="card-head"><span class="badge b-amber">Acquisition</span></div><div class="card-title">Conference & community lead agent</div><div class="card-desc">Captures and qualifies conference leads in real time, personalizes follow-up sequences, and books demos — replacing manual badge scanning.</div><div class="card-example">"Based on your biohacking goals, here's a personalized water + air starter kit offer."</div></div>
+      <div class="card"><span class="card-num">E6</span><div class="card-head"><span class="badge b-amber">Retention</span></div><div class="card-title">Science-content & education agent</div><div class="card-desc">Ideal Living's science-backed brand voice becomes a persistent agent answering questions about PFAS, microplastics, and VOCs — building trust within educational content.</div><div class="card-example">"Your question about PFAS in tap water: here's the science, and your AquaTru solution."</div></div>
+    </div>
+  </div>
+
+  <!-- PRIORITY AGENTS TAB -->
+  <div class="section" id="sec-priority">
+
+    <div class="p0-badge">P0 · Foundation layer · Must ship first</div>
+
+    <!-- ═══════════════════════════════════════════════════
+         AGENT P1 — DATA INGESTION + DATA QUALITY
+    ═══════════════════════════════════════════════════ -->
+    <div class="p-agent-card">
+      <div class="p-agent-header">
+        <div class="p-agent-id">Priority agent P1 · Foundation layer · Data infrastructure</div>
+        <div class="p-agent-name">Data ingestion + data quality agent</div>
+        <div class="p-agent-tagline">Every downstream agent in this framework runs on data. This agent ensures data is complete, clean, and centralized before any other agent acts on it — running a nightly pull at midnight and gating all data through a quality checkpoint before it enters the lake.</div>
+      </div>
+
+      <!-- Architecture diagram -->
+      <div style="padding:1.4rem 1.4rem 0;">
+        <div class="arch-label">Architecture — data flow</div>
+        <div class="arch-wrap">
+          <svg width="100%" viewBox="0 0 760 600" role="img" xmlns="http://www.w3.org/2000/svg">
+            <title>Data Ingestion and Data Quality Agent architecture</title>
+            <desc>Data sources feed into a midnight orchestration agent, through validation, then route to the data lake or quarantine with alerts.</desc>
+            <defs>
+              <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+            <!-- Source layer label -->
+            <text font-family="DM Sans,sans-serif" font-size="11" fill="#9a9994" x="380" y="22" text-anchor="middle">Data sources — pulled nightly at 00:00 UTC</text>
+            <!-- 6 source boxes: w=108, gap=12, start=10 → 6×108+5×12=708, fits in 760 -->
+            <g>
+              <rect x="10"  y="30" width="108" height="40" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+              <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A" x="64"  y="55" text-anchor="middle">Shopify / DTC</text>
+            </g>
+            <g>
+              <rect x="130" y="30" width="108" height="40" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+              <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A" x="184" y="55" text-anchor="middle">AirDoctor app</text>
+            </g>
+            <g>
+              <rect x="250" y="30" width="108" height="40" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+              <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A" x="304" y="55" text-anchor="middle">AquaTru filters</text>
+            </g>
+            <g>
+              <rect x="370" y="30" width="108" height="40" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+              <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A" x="424" y="55" text-anchor="middle">B2B / CRM</text>
+            </g>
+            <g>
+              <rect x="490" y="30" width="108" height="40" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+              <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A" x="544" y="55" text-anchor="middle">Ad platforms</text>
+            </g>
+            <g>
+              <rect x="610" y="30" width="120" height="40" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+              <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A" x="670" y="55" text-anchor="middle">EPA / AQI feeds</text>
+            </g>
+            <!-- Drop lines from each source -->
+            <line x1="64"  y1="70" x2="64"  y2="100" stroke="#B4B2A9" stroke-width="0.5" marker-end="url(#arr1)"/>
+            <line x1="184" y1="70" x2="184" y2="100" stroke="#B4B2A9" stroke-width="0.5" marker-end="url(#arr1)"/>
+            <line x1="304" y1="70" x2="304" y2="100" stroke="#B4B2A9" stroke-width="0.5" marker-end="url(#arr1)"/>
+            <line x1="424" y1="70" x2="424" y2="100" stroke="#B4B2A9" stroke-width="0.5" marker-end="url(#arr1)"/>
+            <line x1="544" y1="70" x2="544" y2="100" stroke="#B4B2A9" stroke-width="0.5" marker-end="url(#arr1)"/>
+            <line x1="670" y1="70" x2="670" y2="100" stroke="#B4B2A9" stroke-width="0.5" marker-end="url(#arr1)"/>
+            <!-- Horizontal collector -->
+            <line x1="64" y1="100" x2="670" y2="100" stroke="#B4B2A9" stroke-width="0.5"/>
+            <line x1="380" y1="100" x2="380" y2="130" stroke="#B4B2A9" stroke-width="0.5" marker-end="url(#arr1)"/>
+
+            <!-- ORCHESTRATION box -->
+            <rect x="180" y="130" width="400" height="54" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#3C3489" x="380" y="151" text-anchor="middle">Midnight orchestration agent</text>
+            <text font-family="DM Sans,sans-serif" font-size="11" fill="#534AB7" x="380" y="169" text-anchor="middle">Scheduled 00:00 UTC — pulls all source APIs in parallel</text>
+            <!-- midnight clock badge -->
+            <rect x="10" y="138" width="154" height="28" rx="6" fill="none" stroke="#534AB7" stroke-width="0.5" stroke-dasharray="4 3"/>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#534AB7" x="87" y="156" text-anchor="middle">Triggers at 00:00 UTC daily</text>
+
+            <line x1="380" y1="184" x2="380" y2="214" stroke="#534AB7" stroke-width="0.5" marker-end="url(#arr1)"/>
+
+            <!-- VALIDATION box -->
+            <rect x="180" y="214" width="400" height="54" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#0C447C" x="380" y="235" text-anchor="middle">Data validation engine</text>
+            <text font-family="DM Sans,sans-serif" font-size="11" fill="#185FA5" x="380" y="253" text-anchor="middle">Schema · nulls · type checks · dedup · volume anomaly · freshness</text>
+
+            <line x1="380" y1="268" x2="380" y2="300" stroke="#185FA5" stroke-width="0.5" marker-end="url(#arr1)"/>
+
+            <!-- Decision diamond -->
+            <polygon points="380,300 436,330 380,360 324,330" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="700" fill="#0C447C" x="380" y="334" text-anchor="middle">Pass?</text>
+
+            <!-- YES path → Data Lake -->
+            <line x1="436" y1="330" x2="530" y2="330" stroke="#185FA5" stroke-width="0.5" marker-end="url(#arr1)"/>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#185FA5" x="483" y="323" text-anchor="middle">Yes</text>
+            <rect x="530" y="304" width="200" height="54" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#085041" x="630" y="325" text-anchor="middle">Centralized data lake</text>
+            <text font-family="DM Sans,sans-serif" font-size="11" fill="#0F6E56" x="630" y="343" text-anchor="middle">Validated · timestamped · partitioned</text>
+
+            <!-- Data lake → Downstream -->
+            <line x1="630" y1="358" x2="630" y2="390" stroke="#0F6E56" stroke-width="0.5" marker-end="url(#arr1)"/>
+            <rect x="530" y="390" width="200" height="40" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#085041" x="630" y="415" text-anchor="middle">Downstream agents (all 35+)</text>
+            <line x1="630" y1="430" x2="630" y2="458" stroke="#0F6E56" stroke-width="0.5" marker-end="url(#arr1)"/>
+            <rect x="530" y="458" width="200" height="40" rx="6" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#27500A" x="630" y="483" text-anchor="middle">Daily quality report</text>
+
+            <!-- NO path → Quarantine -->
+            <line x1="380" y1="360" x2="380" y2="392" stroke="#A32D2D" stroke-width="0.5" marker-end="url(#arr1)"/>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#A32D2D" x="358" y="378" text-anchor="middle">No</text>
+            <rect x="180" y="392" width="360" height="44" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#791F1F" x="360" y="419" text-anchor="middle">Quarantine + failure alert</text>
+
+            <!-- Alert fan -->
+            <line x1="360" y1="436" x2="360" y2="466" stroke="#A32D2D" stroke-width="0.5"/>
+            <line x1="190" y1="466" x2="530" y2="466" stroke="#A32D2D" stroke-width="0.5"/>
+            <line x1="190" y1="466" x2="190" y2="496" stroke="#A32D2D" stroke-width="0.5" marker-end="url(#arr1)"/>
+            <line x1="360" y1="466" x2="360" y2="496" stroke="#A32D2D" stroke-width="0.5" marker-end="url(#arr1)"/>
+            <line x1="530" y1="466" x2="530" y2="496" stroke="#A32D2D" stroke-width="0.5" marker-end="url(#arr1)"/>
+
+            <rect x="110" y="496" width="160" height="40" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#633806" x="190" y="521" text-anchor="middle">Slack / email alert</text>
+            <rect x="280" y="496" width="160" height="40" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#633806" x="360" y="521" text-anchor="middle">Jira ticket auto-raised</text>
+            <rect x="450" y="496" width="160" height="40" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#633806" x="530" y="521" text-anchor="middle">Retry next cycle</text>
+
+            <!-- Layer labels on far right -->
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#9a9994" x="750" y="50"  text-anchor="end">1. sources</text>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#9a9994" x="750" y="160" text-anchor="end">2. pull</text>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#9a9994" x="750" y="244" text-anchor="end">3. validate</text>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#9a9994" x="750" y="330" text-anchor="end">4. gate</text>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#9a9994" x="750" y="516" text-anchor="end">5. route</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Ideation detail body -->
+      <div class="p-agent-body">
+
+        <div>
+          <div class="p-section-head">What it does</div>
+          <div class="p-detail-block purple">
+            <div class="p-row"><span class="p-dot pd-purple"></span><span class="p-row-text"><strong>Midnight scheduled pull</strong> — triggers at 00:00 UTC, ingesting from all active sources: Shopify DTC orders, AirDoctor device telemetry, AquaTru filter replacement APIs, B2B enterprise CRM records, ad platform spend, EPA/AQI environmental feeds, and email/SMS engagement data.</span></div>
+            <div class="p-row"><span class="p-dot pd-purple"></span><span class="p-row-text"><strong>Schema validation</strong> — every record checked against a defined schema: required fields present, correct data types, value ranges within bounds (no negative filter hours, no future purchase dates).</span></div>
+            <div class="p-row"><span class="p-dot pd-purple"></span><span class="p-row-text"><strong>Null and completeness checks</strong> — missing customer IDs, empty product SKUs, or null device serials are flagged. Records below a minimum completeness threshold are quarantined, not discarded.</span></div>
+            <div class="p-row"><span class="p-dot pd-purple"></span><span class="p-row-text"><strong>Deduplication</strong> — identifies and removes duplicate records across sources using deterministic matching on order ID + timestamp + customer ID.</span></div>
+            <div class="p-row"><span class="p-dot pd-purple"></span><span class="p-row-text"><strong>Centralized data lake write</strong> — validated records written to a partitioned lake (by source, date, brand) with full audit trail: ingestion timestamp, source system, validation outcome, record hash.</span></div>
+          </div>
+
+          <div class="p-section-head">Data sources covered</div>
+          <div class="p-chip-row">
+            <span class="p-chip pc-purple">Shopify DTC</span>
+            <span class="p-chip pc-purple">AirDoctor device API</span>
+            <span class="p-chip pc-purple">AquaTru filter telemetry</span>
+            <span class="p-chip pc-purple">B2B CRM (Salesforce)</span>
+            <span class="p-chip pc-purple">Meta / Google Ads</span>
+            <span class="p-chip pc-purple">Klaviyo / email</span>
+            <span class="p-chip pc-purple">EPA / AQI feeds</span>
+            <span class="p-chip pc-purple">Amazon Seller Central</span>
+            <span class="p-chip pc-purple">Walmart DSV</span>
+            <span class="p-chip pc-purple">Returns / WMS</span>
+            <span class="p-chip pc-purple">NSF certification logs</span>
+            <span class="p-chip pc-purple">Supplier lead time data</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="p-section-head">Validation rules</div>
+          <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Schema conformance</strong> — all fields match expected types and formats</span></div>
+          <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Referential integrity</strong> — customer IDs, SKUs, and device serials exist in master records</span></div>
+          <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Range checks</strong> — no impossible values (negative quantities, future dates)</span></div>
+          <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Volume anomaly detection</strong> — alert if source delivers 30%+ fewer records than prior 7-day average</span></div>
+          <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Freshness check</strong> — flag sources that have not updated within expected SLA window</span></div>
+
+          <div class="p-section-head">On failure — quarantine & alert</div>
+          <div class="p-row"><span class="p-dot pd-red"></span><span class="p-row-text"><strong>Quarantine</strong> — failed records stored in a separate partition with failure reason tagged</span></div>
+          <div class="p-row"><span class="p-dot pd-red"></span><span class="p-row-text"><strong>Slack / email alert</strong> — data engineering team notified with source, failure type, record count</span></div>
+          <div class="p-row"><span class="p-dot pd-red"></span><span class="p-row-text"><strong>Jira ticket auto-created</strong> — includes stack trace, source metadata, and suggested remediation</span></div>
+          <div class="p-row"><span class="p-dot pd-red"></span><span class="p-row-text"><strong>Retry on next cycle</strong> — quarantined records re-attempted next midnight with updated rules if schema changed</span></div>
+        </div>
+
+        <div>
+          <div class="p-section-head">Data lake architecture</div>
+          <div class="p-row"><span class="p-dot pd-teal"></span><span class="p-row-text"><strong>Partitioning</strong> — by source system / brand (AirDoctor, AquaTru, AromaTru) / ingestion date, enabling fast downstream queries by any dimension</span></div>
+          <div class="p-row"><span class="p-dot pd-teal"></span><span class="p-row-text"><strong>Audit log</strong> — every record carries: ingestion_ts, source_id, validation_status, record_hash, pipeline_version</span></div>
+          <div class="p-row"><span class="p-dot pd-teal"></span><span class="p-row-text"><strong>Versioning</strong> — schema changes are versioned; old records retain their original schema version tag so downstream agents are never broken by upstream changes</span></div>
+          <div class="p-row"><span class="p-dot pd-teal"></span><span class="p-row-text"><strong>Access tiers</strong> — raw layer (all records post-ingest), curated layer (validated only), aggregated layer (pre-computed metrics for agent consumption)</span></div>
+
+          <div class="p-section-head">Downstream agents unlocked</div>
+          <div class="p-chip-row">
+            <span class="p-chip pc-teal">Demand forecasting</span>
+            <span class="p-chip pc-teal">Filter subscription</span>
+            <span class="p-chip pc-teal">Churn prevention</span>
+            <span class="p-chip pc-teal">Paid media optimizer</span>
+            <span class="p-chip pc-teal">Wellness impact report</span>
+            <span class="p-chip pc-teal">Supplier risk monitor</span>
+            <span class="p-chip pc-teal">All 35+ agents</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="p-footer-strip">
+        <div class="p-kpi"><strong>Run schedule</strong> · midnight UTC daily</div>
+        <div class="p-kpi"><strong>Target completion</strong> · by 02:00 UTC</div>
+        <div class="p-kpi"><strong>SLA</strong> · 99.5% successful ingestion per source per week</div>
+        <div class="p-kpi"><strong>Build priority</strong> · must ship before any other agent</div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+         AGENT P2 — QUALITY ENGINEERING
+    ═══════════════════════════════════════════════════ -->
+    <div class="p-agent-card">
+      <div class="p-agent-header">
+        <div class="p-agent-id">Priority agent P2 · Experience layer · Real-time monitoring</div>
+        <div class="p-agent-name">Quality engineering agent</div>
+        <div class="p-agent-tagline">Continuously walks the Ideal Living customer journey — every critical path, across every selected device and browser — every 5 minutes, around the clock. The moment a step breaks, slows, or errors, the agent alerts via SMS, email, and auto-creates a Jira ticket. No customer should experience a broken checkout before the engineering team knows about it.</div>
+      </div>
+
+      <!-- Architecture diagram -->
+      <div style="padding:1.4rem 1.4rem 0;">
+        <div class="arch-label">Architecture — monitoring flow</div>
+        <div class="arch-wrap">
+          <svg width="100%" viewBox="0 0 760 620" role="img" xmlns="http://www.w3.org/2000/svg">
+            <title>Quality Engineering Agent architecture</title>
+            <desc>Customer journey is defined, then monitored continuously across devices and browsers, with anomaly detection and multi-channel alerting.</desc>
+            <defs>
+              <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+
+            <!-- STEP 1: Journey definition -->
+            <rect x="180" y="16" width="400" height="54" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#3C3489" x="380" y="37" text-anchor="middle">Customer journey definition</text>
+            <text font-family="DM Sans,sans-serif" font-size="11" fill="#534AB7" x="380" y="55" text-anchor="middle">Homepage → PDP → Cart → Checkout → Confirm → Subscription → B2B portal</text>
+
+            <line x1="380" y1="70" x2="380" y2="100" stroke="#534AB7" stroke-width="0.5" marker-end="url(#arr2)"/>
+
+            <!-- STEP 2: Synthetic monitor config -->
+            <rect x="180" y="100" width="400" height="54" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#3C3489" x="380" y="121" text-anchor="middle">Synthetic monitor configuration</text>
+            <text font-family="DM Sans,sans-serif" font-size="11" fill="#534AB7" x="380" y="139" text-anchor="middle">Device × browser matrix · run every 5 min · 24/7</text>
+
+            <line x1="380" y1="154" x2="380" y2="184" stroke="#534AB7" stroke-width="0.5" marker-end="url(#arr2)"/>
+
+            <!-- Device/browser matrix — 4 boxes: w=162 gap=14, start=16 → 4×162+3×14=690 fits -->
+            <rect x="16"  y="184" width="162" height="40" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A" x="97"  y="209" text-anchor="middle">Chrome 120 · desktop</text>
+            <rect x="192" y="184" width="162" height="40" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A" x="273" y="209" text-anchor="middle">Safari 17 · iPhone</text>
+            <rect x="368" y="184" width="162" height="40" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A" x="449" y="209" text-anchor="middle">Firefox · desktop</text>
+            <rect x="544" y="184" width="200" height="40" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#5F5E5A" x="644" y="209" text-anchor="middle">Android Chrome · Edge</text>
+
+            <!-- Collect to centre -->
+            <line x1="97"  y1="224" x2="97"  y2="256" stroke="#B4B2A9" stroke-width="0.5" marker-end="url(#arr2)"/>
+            <line x1="273" y1="224" x2="273" y2="256" stroke="#B4B2A9" stroke-width="0.5" marker-end="url(#arr2)"/>
+            <line x1="449" y1="224" x2="449" y2="256" stroke="#B4B2A9" stroke-width="0.5" marker-end="url(#arr2)"/>
+            <line x1="644" y1="224" x2="644" y2="256" stroke="#B4B2A9" stroke-width="0.5" marker-end="url(#arr2)"/>
+            <line x1="97" y1="256" x2="644" y2="256" stroke="#B4B2A9" stroke-width="0.5"/>
+            <line x1="380" y1="256" x2="380" y2="286" stroke="#B4B2A9" stroke-width="0.5" marker-end="url(#arr2)"/>
+
+            <!-- STEP 3: Continuous monitor -->
+            <rect x="140" y="286" width="480" height="54" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#0C447C" x="380" y="307" text-anchor="middle">Continuous journey monitor</text>
+            <text font-family="DM Sans,sans-serif" font-size="11" fill="#185FA5" x="380" y="325" text-anchor="middle">Runs every 5 min · measures latency, JS errors, broken steps, Core Web Vitals</text>
+
+            <line x1="380" y1="340" x2="380" y2="370" stroke="#185FA5" stroke-width="0.5" marker-end="url(#arr2)"/>
+
+            <!-- STEP 4: Anomaly detection -->
+            <rect x="140" y="370" width="480" height="54" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="#0C447C" x="380" y="391" text-anchor="middle">Anomaly detection engine</text>
+            <text font-family="DM Sans,sans-serif" font-size="11" fill="#185FA5" x="380" y="409" text-anchor="middle">Page error · timeout · broken step · perf regression · third-party failure</text>
+
+            <line x1="380" y1="424" x2="380" y2="454" stroke="#185FA5" stroke-width="0.5" marker-end="url(#arr2)"/>
+
+            <!-- Decision diamond -->
+            <polygon points="380,454 440,484 380,514 320,484" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="700" fill="#0C447C" x="380" y="488" text-anchor="middle">Issue?</text>
+
+            <!-- YES → alert fan -->
+            <line x1="320" y1="484" x2="60"  y2="484" stroke="#A32D2D" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#A32D2D" x="190" y="476" text-anchor="middle">Yes — alert immediately</text>
+            <line x1="60" y1="484" x2="60" y2="514" stroke="#A32D2D" stroke-width="0.5" marker-end="url(#arr2)"/>
+            <!-- 3 alert boxes from fan point -->
+            <rect x="16"  y="514" width="120" height="40" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#791F1F" x="76"  y="539" text-anchor="middle">SMS alert</text>
+            <rect x="150" y="514" width="120" height="40" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#791F1F" x="210" y="539" text-anchor="middle">Email alert</text>
+            <rect x="284" y="514" width="148" height="40" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#791F1F" x="358" y="539" text-anchor="middle">Jira ticket created</text>
+            <line x1="60" y1="514" x2="76"  y2="514" stroke="#A32D2D" stroke-width="0.5"/>
+            <line x1="60" y1="534" x2="150" y2="534" stroke="#A32D2D" stroke-width="0.5" marker-end="url(#arr2)"/>
+            <line x1="60" y1="534" x2="284" y2="534" stroke="#A32D2D" stroke-width="0.5" marker-end="url(#arr2)"/>
+
+            <!-- Escalation -->
+            <rect x="446" y="514" width="200" height="40" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#633806" x="546" y="539" text-anchor="middle">Escalate if SLA breached</text>
+            <line x1="432" y1="534" x2="446" y2="534" stroke="#854F0B" stroke-width="0.5" marker-end="url(#arr2)"/>
+
+            <!-- NO → pass log -->
+            <line x1="440" y1="484" x2="640" y2="484" stroke="#0F6E56" stroke-width="0.5" marker-end="url(#arr2)"/>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#0F6E56" x="540" y="476" text-anchor="middle">No issue</text>
+            <rect x="640" y="458" width="104" height="54" rx="6" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+            <text font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#27500A" x="692" y="479" text-anchor="middle">Log pass</text>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#3B6D11" x="692" y="498" text-anchor="middle">↻ next cycle</text>
+
+            <!-- Layer labels -->
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#9a9994" x="750" y="43"  text-anchor="end">1. define</text>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#9a9994" x="750" y="127" text-anchor="end">2. configure</text>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#9a9994" x="750" y="204" text-anchor="end">3. matrix</text>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#9a9994" x="750" y="313" text-anchor="end">4. monitor</text>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#9a9994" x="750" y="397" text-anchor="end">5. detect</text>
+            <text font-family="DM Sans,sans-serif" font-size="10" fill="#9a9994" x="750" y="534" text-anchor="end">6. alert</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Ideation detail body -->
+      <div class="p-agent-body">
+
+        <div>
+          <div class="p-section-head">Customer journey — steps monitored</div>
+          <div class="p-detail-block blue">
+            <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Step 1 · Homepage</strong> — page load, hero render, nav links, AirDoctor / AquaTru CTAs all functional</span></div>
+            <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Step 2 · Product detail page</strong> — product images load, specs render, add-to-cart button active, quiz widget functional</span></div>
+            <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Step 3 · Cart</strong> — item added correctly, quantity updates work, promo code field functional, upsell recommendations render</span></div>
+            <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Step 4 · Checkout</strong> — address form, payment fields (Stripe / Shop Pay), BNPL options, order summary all interactive and submittable</span></div>
+            <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Step 5 · Order confirmation</strong> — confirmation page renders, order number issued, confirmation email triggered within 60 seconds</span></div>
+            <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Step 6 · Filter subscription flow</strong> — subscription enrollment, billing cadence selection, account creation all functional</span></div>
+            <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Step 7 · B2B enterprise portal</strong> — quote request form, RFP upload, fleet dashboard login all operational</span></div>
+          </div>
+
+          <div class="p-section-head">Device × browser matrix</div>
+          <div class="p-chip-row">
+            <span class="p-chip pc-blue">Chrome 120 · desktop</span>
+            <span class="p-chip pc-blue">Safari 17 · macOS</span>
+            <span class="p-chip pc-blue">Safari · iPhone 15</span>
+            <span class="p-chip pc-blue">Chrome · Android</span>
+            <span class="p-chip pc-blue">Firefox · desktop</span>
+            <span class="p-chip pc-blue">Edge · Windows</span>
+            <span class="p-chip pc-blue">Samsung Internet</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="p-section-head">What the agent monitors</div>
+          <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Page load time</strong> — alerts if any step exceeds 3s on desktop or 5s on mobile</span></div>
+          <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>JavaScript errors</strong> — uncaught exceptions, failed API calls, broken third-party scripts (Klaviyo, Stripe, Attentive)</span></div>
+          <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Broken UI elements</strong> — buttons not responding, forms not submitting, images 404ing, modals not opening</span></div>
+          <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Core Web Vitals</strong> — LCP, CLS, and INP tracked per step; regressions trigger amber alert</span></div>
+          <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Conversion step drop</strong> — if synthetic user cannot complete a step within timeout, treated as critical failure</span></div>
+          <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Third-party dependency health</strong> — Stripe, Shopify checkout, Klaviyo, Attentive SMS, EPA API uptime all tracked</span></div>
+
+          <div class="p-section-head">Alert severity tiers</div>
+          <div class="p-row"><span class="p-dot pd-red"></span><span class="p-row-text"><strong>Critical P1</strong> — checkout broken or payment failing on any browser → immediate SMS + email + Jira P1 → escalate to on-call engineer within 5 min</span></div>
+          <div class="p-row"><span class="p-dot pd-amber"></span><span class="p-row-text"><strong>High P2</strong> — cart step broken or PDP not loading on 2+ browsers → email + Jira P2 → response within 30 min</span></div>
+          <div class="p-row"><span class="p-dot pd-blue"></span><span class="p-row-text"><strong>Medium P3</strong> — performance regression or single-browser issue → Jira P3 → response within 4 hours</span></div>
+          <div class="p-row"><span class="p-dot pd-green"></span><span class="p-row-text"><strong>Pass</strong> — all steps complete within SLA on all combos → logged silently, no alert</span></div>
+        </div>
+
+        <div>
+          <div class="p-section-head">Alert channels</div>
+          <div class="p-row"><span class="p-dot pd-red"></span><span class="p-row-text"><strong>SMS</strong> — P1 issues sent to on-call engineer and engineering lead instantly via Twilio / PagerDuty</span></div>
+          <div class="p-row"><span class="p-dot pd-red"></span><span class="p-row-text"><strong>Email</strong> — P1 and P2 alerts to engineering and product leads with full context: step failed, browser, device, screenshot, error trace</span></div>
+          <div class="p-row"><span class="p-dot pd-red"></span><span class="p-row-text"><strong>Jira ticket auto-created</strong> — includes journey step, device/browser, failure type, screenshot, response time, suggested assignee, SLA clock started</span></div>
+          <div class="p-row"><span class="p-dot pd-amber"></span><span class="p-row-text"><strong>Slack notification</strong> — P1 and P2 posted to #incidents with direct Jira link</span></div>
+          <div class="p-row"><span class="p-dot pd-amber"></span><span class="p-row-text"><strong>Auto-escalation</strong> — if Jira ticket unacknowledged within SLA window, agent escalates to next on-call tier automatically</span></div>
+
+          <div class="p-section-head">Reporting & trend tracking</div>
+          <div class="p-row"><span class="p-dot pd-green"></span><span class="p-row-text"><strong>Daily digest</strong> — uptime % per journey step, per device/browser, per brand — sent to product and engineering leads each morning</span></div>
+          <div class="p-row"><span class="p-dot pd-green"></span><span class="p-row-text"><strong>Weekly trend report</strong> — P1/P2/P3 incident count, mean time to resolution, top failure categories, Core Web Vital trends</span></div>
+          <div class="p-row"><span class="p-dot pd-green"></span><span class="p-row-text"><strong>Release regression detection</strong> — compares pre/post deploy baselines and flags if error rate or latency increases after any code push</span></div>
+
+          <div class="p-section-head">Integrations required</div>
+          <div class="p-chip-row">
+            <span class="p-chip pc-gray">Playwright / Cypress</span>
+            <span class="p-chip pc-gray">BrowserStack</span>
+            <span class="p-chip pc-gray">Datadog RUM</span>
+            <span class="p-chip pc-gray">PagerDuty</span>
+            <span class="p-chip pc-gray">Jira</span>
+            <span class="p-chip pc-gray">Slack</span>
+            <span class="p-chip pc-gray">Twilio SMS</span>
+            <span class="p-chip pc-gray">Shopify</span>
+            <span class="p-chip pc-gray">Stripe</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="p-footer-strip">
+        <div class="p-kpi"><strong>Run frequency</strong> · every 5 minutes, 24/7</div>
+        <div class="p-kpi"><strong>Synthetic runs per cycle</strong> · 7 steps × 7 browser/device combos = 49 checks</div>
+        <div class="p-kpi"><strong>P1 alert SLA</strong> · notify within 2 minutes of failure detection</div>
+        <div class="p-kpi"><strong>Target checkout uptime</strong> · 99.9%</div>
+      </div>
+    </div>
+
+  </div>
+  <!-- END PRIORITY AGENTS TAB -->
+
+  <div class="footer">
+    <div class="footer-note">Ideal Living Agentic Commerce Framework · AirDoctor · AquaTru · AromaTru</div>
+    <div class="footer-note">35+ agents across 6 pillars · 2 P0 priority agents</div>
+  </div>
+
+</div>
+
+<script>
+const allAgents = [
+  ["01","Water & air quality quiz agent","Lead generation","DTC","b-blue"],
+  ["02","Real-time environmental alert agent","Lead generation","DTC + B2B","b-coral"],
+  ["03","Event lead qualification agent","Lead generation","DTC + B2B","b-blue"],
+  ["04","Referral & advocate activation agent","Lead generation","DTC","b-green"],
+  ["05","Creator & influencer seeding agent","Lead generation","DTC","b-pink"],
+  ["06","B2B prospecting & outreach agent","Lead generation","B2B","b-purple"],
+  ["07","Science-content & SEO demand agent","Market demand","DTC","b-teal"],
+  ["08","Dynamic paid media optimization agent","Market demand","DTC","b-teal"],
+  ["09","Retail & marketplace demand sensing agent","Market demand","DTC + B2B","b-amber"],
+  ["10","Community & forum signal agent","Market demand","DTC","b-teal"],
+  ["11","Intelligent cart abandonment agent","Conversion","DTC","b-amber"],
+  ["12","Site chat-to-commerce agent","Conversion","DTC","b-amber"],
+  ["13","Financing & TCO calculator agent","Conversion","DTC","b-green"],
+  ["14","Dynamic social proof agent","Conversion","DTC","b-amber"],
+  ["15","Personalized wellness advisor","Conversion","DTC","b-teal"],
+  ["16","B2B proposal & ROI close agent","Conversion","B2B","b-purple"],
+  ["17","Proactive filter subscription agent","Retention","DTC","b-teal"],
+  ["18","Predictive churn prevention agent","Retention","DTC","b-coral"],
+  ["19","Post-purchase onboarding agent","Retention","DTC","b-teal"],
+  ["20","Personal wellness impact report agent","Retention","DTC","b-green"],
+  ["21","Milestone & loyalty rewards agent","Retention","DTC","b-green"],
+  ["22","Cross-brand ecosystem agent","Retention","DTC","b-amber"],
+  ["23","Lapsed customer win-back agent","Retention","DTC","b-coral"],
+  ["24","B2B account health & renewal agent","Retention","B2B","b-purple"],
+  ["25","Environmental demand forecasting agent","Supply chain","DTC + B2B","b-teal"],
+  ["26","Retail sell-through monitoring agent","Supply chain","DTC + B2B","b-teal"],
+  ["27","Dynamic safety stock agent","Supply chain","DTC + B2B","b-blue"],
+  ["28","Multi-warehouse positioning agent","Supply chain","DTC + B2B","b-blue"],
+  ["29","Filter consumable lifecycle agent","Supply chain","DTC + B2B","b-green"],
+  ["30","Supplier risk monitoring agent","Supply chain","DTC + B2B","b-coral"],
+  ["31","Automated PO generation agent","Supply chain","DTC + B2B","b-coral"],
+  ["32","Carrier selection & rate shopping agent","Supply chain","DTC + B2B","b-purple"],
+  ["33","B2B commercial fulfillment agent","Supply chain","B2B","b-purple"],
+  ["34","Returns triage & recommerce agent","Supply chain","DTC + B2B","b-amber"],
+  ["35","Quality signal & defect detection agent","Supply chain","DTC + B2B","b-amber"],
+  ["S1","Carbon & sustainability reporting agent","Supply chain","DTC + B2B","b-green"],
+  ["S2","Regulatory & certification compliance agent","Supply chain","DTC + B2B","b-gray"],
+  ["E1","Event-triggered urgency agent","Core commerce","DTC","b-coral"],
+  ["E2","Commercial fleet management agent","Core commerce","B2B","b-purple"],
+  ["E3","Architect & specifier concierge","Core commerce","B2B","b-purple"],
+  ["E4","Enterprise RFP & procurement agent","Core commerce","B2B","b-purple"],
+  ["E5","Conference & community lead agent","Core commerce","DTC + B2B","b-amber"],
+  ["E6","Science-content & education agent","Core commerce","DTC","b-amber"],
+];
+
+const pillarColors = {
+  "Lead generation":"b-blue","Market demand":"b-teal","Conversion":"b-amber",
+  "Retention":"b-green","Supply chain":"b-coral","Core commerce":"b-purple"
+};
+
+const tbody = document.getElementById('all-tbody');
+allAgents.forEach(([num, name, pillar, channel, badgeClass]) => {
+  const tr = document.createElement('tr');
+  const pc = pillarColors[pillar] || 'b-gray';
+  tr.innerHTML = `<td style="color:var(--text-tertiary);font-weight:600;font-size:11px">${num}</td><td style="font-weight:500">${name}</td><td><span class="pill ${pc}">${pillar}</span></td><td style="color:var(--text-secondary)">${channel}</td>`;
+  tbody.appendChild(tr);
+});
+
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('visible');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
